@@ -45,7 +45,11 @@ table{width:100%;border-collapse:collapse;margin-bottom:24px}th,td{padding:13px 
 .qa{margin:20px 0 32px}details{border-top:1px solid #1e3a2b33;padding:6px 0}details:last-child{border-bottom:1px solid #1e3a2b33}
 summary{font-weight:700;padding:14px 0;cursor:pointer}.mail{font-size:19px}.mail a{font-weight:700;overflow-wrap:anywhere}
 footer{background:var(--lime);padding-block:32px!important}footer .in{flex-wrap:wrap;gap:12px 40px}footer p{margin:0}footer a{display:inline-block;padding:10px 20px 10px 0}
+.wide .in{gap:clamp(28px,4vw,56px)}.wide .txt{flex:1}.wide .pic{flex:1.45}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}figure{margin:0}figcaption{font-weight:700;text-align:center;margin-bottom:18px}
+.both{position:relative}.both .phone{position:absolute;right:0;bottom:0;width:300px;height:430px}.both .pad{margin-right:32%}
+u{position:absolute;border:2px solid var(--red);border-radius:9px;left:18.2%;width:32%;height:3.3%;top:13.25%}u.b{top:23.75%;width:38%}.rel{position:relative}
 @media(max-width:760px){.in>.txt,.in>.pic{flex:none}.in{flex-direction:column;align-items:stretch;gap:32px}.flip .in{flex-direction:column}.top .in{flex-direction:row;align-items:center}nav{display:none}
-.feat .txt{padding-bottom:0}.feat .pic{align-self:stretch}.crop{height:470px}.duo{height:440px;width:min(100%,430px);margin:auto}.pad{height:auto}
+.feat .txt{padding-bottom:0}.feat .pic{align-self:stretch}.crop{height:470px}.duo{height:440px;width:min(100%,430px);margin:auto}.pad{height:auto}.pair{grid-template-columns:1fr;gap:36px}.pair figure:first-child .phone{border-radius:50px;padding-bottom:9px;height:560px}.pair figure:first-child .scr{border-radius:41px}.both .pad{margin:0;height:250px;border-radius:32px 32px 0 0}.both .phone{position:relative;right:auto;width:min(100%,310px);height:470px;margin-top:-40px}
 .plans{grid-template-columns:1fr;gap:20px}.btn{flex:1 1 100%;justify-content:center}table{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
