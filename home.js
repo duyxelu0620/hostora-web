@@ -8,23 +8,27 @@ const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v))
 const ease = v => v * v * (3 - 2 * v)                                  // soft at both ends
 const out = v => 1 - Math.pow(1 - v, 3)
 const span = (p, a, b) => clamp((p - a) / (b - a))
-const GROUND = { deep: '#1e3a2b', white: '#fff', lime: '#d9f84a' }
-const paint = (e, c) => { if (e.c !== c) { e.c = c; e.style.backgroundColor = GROUND[c] } }
+// Colour fields: r,g,b, strength, then centre in % of the screen
+const GROUND = {
+  deep: [['217,248,74', .42, 88, 88], ['62,150,104', .75, 8, 62], ['10,154,131', .5, 80, 12]],
+  white: [['217,248,74', .85, 6, 92], ['150,222,186', .75, 96, 70], ['255,226,140', .5, 82, 6]],
+  lime: [['255,255,255', .85, 90, 16], ['110,205,120', .7, 8, 84], ['255,238,120', .9, 70, 96]]
+}
 
 // The camera's path: time in steps, then x (share of half the width), y (share of the height), scale, turns in degrees.
 // Every step has a pose going in and one going out, so the phone never stands still; between steps it flies.
 const WIDE = [
   [-.30, .46, .02, 1.00, 8, -24, 4], [.25, .42, .00, 1.05, 5, -13, 2], [.52, .02, .04, .80, 30, 22, -13],
-  [.78, -.40, .01, 1.02, 6, 20, -3], [1.22, -.40, .01, 1.08, 3, 11, -1], [1.50, .02, -.04, 1.62, 14, -30, 8],
+  [.78, -.40, .01, 1.02, 6, 20, -3], [1.22, -.40, .01, 1.08, 3, 11, -1], [1.50, .00, .00, 2.45, 2, -5, 2],
   [1.78, .42, .01, 1.03, 7, -20, 3], [2.22, .42, -.01, 1.11, 3, -10, 1], [2.50, .02, .02, .78, -26, 34, 14],
   [2.78, -.40, .01, 1.04, 6, 21, -3], [3.22, -.40, -.01, 1.12, 3, 11, -1], [3.50, .02, .00, .86, 8, 180, -7],
-  [3.78, .42, .01, 1.02, 7, 338, 3], [4.22, .42, .00, 1.10, 3, 349, 1], [4.50, -.02, -.02, 1.55, -12, 392, -8],
+  [3.78, .42, .01, 1.02, 7, 338, 3], [4.22, .42, .00, 1.10, 3, 349, 1], [4.50, .00, .00, 2.45, -2, 366, -2],
   [4.78, -.40, .00, 1.04, 6, 381, -3], [5.22, -.40, .00, 1.08, 3, 371, -1], [5.50, .02, .03, .80, 28, 334, 12],
   [5.78, .42, .01, 1.03, 7, 340, 3], [6.30, .42, -.01, 1.10, 3, 350, 1]
 ]
 const TALL = WIDE.map(([t, x, y, s, rx, ry, rz], i) => {
   const fly = Math.abs(t % 1 - .5) < .1
-  return fly ? [t, (i % 6 < 3 ? .10 : -.10), 0, s > 1 ? 1.5 : .94, rx, ry, rz] : [t, x > 0 ? .03 : -.03, 0, 1 + (s - 1) * .7, rx, x > 0 ? (ry > 180 ? 360 + (ry - 360) * .7 : ry * .7) : (ry > 180 ? 360 + (ry - 360) * .7 : ry * .7), rz * .7]
+  return fly ? [t, (i % 6 < 3 ? .10 : -.10), 0, s > 1 ? 2.1 : .94, rx, ry, rz] : [t, x > 0 ? .03 : -.03, 0, 1 + (s - 1) * .7, rx, x > 0 ? (ry > 180 ? 360 + (ry - 360) * .7 : ry * .7) : (ry > 180 ? 360 + (ry - 360) * .7 : ry * .7), rz * .7]
 })
 // Catmull-Rom through the poses: speed carries on through each one, nothing stops and starts.
 const pose = (keys, p) => {
@@ -50,7 +54,40 @@ if (live) {
   const back = document.createElement('div'); back.className = 'back'
   back.innerHTML = '<div class="cam"><i></i><i></i><i></i></div><img src="img/icon.png" alt="">'
   face.append(back)
-  const hill = document.createElement('i'); hill.className = 'rise-ground'; stage.prepend(hill)
+  const bg = {}
+  for (const name in GROUND) {
+    const e = document.createElement('div'); e.className = 'bg ' + name
+    const blobs = GROUND[name].map(([c, a, x, y]) => {
+      const b = document.createElement('i')
+      b.style.cssText = `left:${x}%;top:${y}%;--b:rgba(${c},${a});--m:rgba(${c},${a * .42});--e:rgba(${c},0)`
+      e.append(b); return b
+    })
+    stage.prepend(e); bg[name] = { e, blobs }
+  }
+  const last3 = Object.values(bg)
+  // small pieces of the calendar that burst from behind the phone while it flies
+  const BITS = [['24', '#fff', -.62, -.40], ['', '#7cb518', .60, -.47], ['✓', '#1e3a2b', .66, -.12], ['25', '#fff', .58, .30], ['', '#e8a400', -.64, .10], ['+1', '#da2c20', -.52, .44], ['', '#4a90d9', .20, .60], ['26', '#fff', -.12, -.62]]
+    .map(([s, c, x, y], n) => {
+      const e = document.createElement('i'); e.className = 'bit' + (s ? '' : ' bar'); e.textContent = s
+      e.style.background = c; e.style.color = c === '#fff' ? '#14251b' : c === '#1e3a2b' ? '#d9f84a' : '#fff'
+      last3[0].e.after(e); return { e, x, y, n }
+    })
+  // headings arrive word by word
+  const words = txt.map(t => {
+    const list = [], h = t.querySelector('h1,h2'), w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), nodes = []
+    while (w.nextNode()) nodes.push(w.currentNode)
+    const count = new Map()
+    for (const n of nodes) {
+      const frag = document.createDocumentFragment()
+      for (const part of n.data.split(/(\s+)/)) {
+        if (!part.trim()) { frag.append(part); continue }
+        const e = document.createElement('span'); e.className = 'w'; e.textContent = part; frag.append(e)
+        const l = n.parentElement.closest('[lang],.vi,.en') || h, c = count.get(l) || 0; count.set(l, c + 1); list.push({ e, c })
+      }
+      n.replaceWith(frag)
+    }
+    return list
+  })
   phone.prepend(face)
   const pops = steps.flatMap((s, i) => {
     const box = s.querySelector('.pops'); phone.append(box)
@@ -83,16 +120,37 @@ if (live) {
     const X = x * W / 2, Y = top + y * H + idle * 5 + (1 - enter) * H * .55
     phone.style.transform = `translate3d(${X}px,${Y}px,0) rotateX(${rx + idle2 * 1.2 + (1 - enter) * 38}deg) rotateY(${ry + idle * 1.8 - (1 - enter) * 40}deg) rotateZ(${rz}deg) scale(${s * (.72 + .28 * enter)})`
     // ground
-    const a = steps[k].dataset.ground, b = steps[k + 1].dataset.ground, g = a === b ? 0 : ease(span(f, .3, .72))
-    paint(story, g < 1 ? a : b); paint(hill, b)
-    hill.style.visibility = g > 0 && g < 1 ? 'visible' : 'hidden'
-    hill.style.transform = `translate3d(0,${(1 - g) * 82 - g * 16}%,0)`
+    const a = steps[k].dataset.ground, b = steps[k + 1].dataset.ground, g = a === b ? 0 : ease(span(f, .26, .74))
+    for (const name in bg) {
+      const { e, blobs } = bg[name], next = name === b && a !== b, show = name === a ? g < 1 : next && g > 0
+      e.style.visibility = show ? 'visible' : 'hidden'
+      if (!show) continue
+      e.style.zIndex = next ? -1 : -2
+      e.style.transform = `translate3d(0,${next ? (1 - g) * 148 : 0}%,0)`
+      blobs.forEach((o, n) => {
+        const w = now / (3600 + n * 900) + n * 2.2, m = p * 1.3 + n * 2
+        o.style.transform = `translate3d(${Math.sin(w) * W * .09 + Math.sin(m) * W * .14}px,${Math.cos(w * .8) * H * .07 + Math.cos(m) * H * .08}px,0) scale(${8 + Math.sin(w * .7)})`
+      })
+    }
     // words
     txt.forEach((t, i) => {
       const d = p - i, o = 1 - ease(span(Math.abs(d), .2, .4)), show = o > .001
       t.style.visibility = show ? 'visible' : 'hidden'
-      if (show) { t.style.opacity = o; t.style.transform = `translate3d(0,calc(${tall ? '0%' : '-50%'} + ${-d * 130}px),0)` }
+      if (show) {
+        const t0 = i ? span(p, i - .42, i - .06) : span(now - born, 100, 1000)
+        if (words[i].v !== t0) { words[i].v = t0; for (const { e, c } of words[i]) { const v = out(clamp(t0 * 2.2 - c * .2)); e.style.opacity = v; e.style.transform = `translate3d(0,${(1 - v) * .7}em,0)` } }
+        t.style.opacity = o; t.style.transform = `translate3d(0,calc(${tall ? '0%' : '-50%'} + ${-d * 130}px),0)` }
     })
+    // pieces: out from behind the phone, on past the edge, gone
+    const dive = k === 1 || k === 4, go = dive ? 0 : out(span(f, .22, .5)), leave = ease(span(f, .56, .8))
+    for (const { e, x: bx, y: by, n } of BITS) {
+      const v = go * (1 - leave)
+      if (v < .004) { if (e.on) { e.style.visibility = 'hidden'; e.on = false } continue }
+      if (!e.on) { e.style.visibility = 'visible'; e.on = true }
+      const r = go * (1 + leave * .7)
+      e.style.opacity = clamp(v * 2)
+      e.style.transform = `translate3d(${W / 2 + X + bx * pw * r * (tall ? .86 : 1.2)}px,${(tall ? ph / 2 : H / 2) + Y + by * ph * r + Math.sin(now / 1100 + n) * 7}px,${(n % 3 - 1) * 70 - 120}px) translate(-50%,-50%) rotate(${(n % 2 ? 1 : -1) * (10 + 50 * (f - .5))}deg) scale(${.4 + .6 * go})`
+    }
     // screens: each one is drawn up over the last while the phone is in the air
     panes.forEach((e, i) => {
       const v = i ? ease(span(p, i - .66, i - .34)) : 1, gone = i < N && p > i + .7
