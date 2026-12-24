@@ -94,7 +94,7 @@ u{position:absolute;border:2px solid var(--red);border-radius:9px;left:18.2%;wid
 .kit .in{display:block}.kit h2{margin-inline:auto}.kit p{margin-inline:auto;max-width:34em}
 .show{position:relative;width:min(960px,100%);aspect-ratio:1120/690;margin:8px auto 0}
 .show>*{position:absolute}.show .word{left:50%;top:0;transform:translateX(-50%);font-weight:700;font-size:min(21.5vw,232px);line-height:1;letter-spacing:-.05em;background:linear-gradient(100deg,#0a9a83,#7cb518 45%,#d9f84a);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;padding:0 .06em .1em}
-.d-ipad{left:5%;top:30%;width:32%}.d-mac{left:26%;top:25%;width:58%}.d-fon{left:78%;top:38%;width:19%}
+.d-ipad{left:64%;top:19%;width:30%}.d-mac{left:19%;top:26%;width:58%}.d-fon{left:7%;top:50%;width:17%}
 .d-ipad{animation-duration:8s!important}.d-fon{animation-duration:6s!important;z-index:1}
 .show img{width:100%;height:auto;filter:drop-shadow(0 26px 26px #14251b38)}
 .live .show .dv{animation:bob 7s ease-in-out infinite alternate;animation-play-state:paused}.live .kit.seen .dv{animation-play-state:running}
@@ -121,4 +121,4 @@ u{position:absolute;border:2px solid var(--red);border-radius:9px;left:18.2%;wid
 .live .txt{left:20px;right:20px;width:auto;top:44px}.live .step:first-of-type .txt{top:84px}
 .live .phone{--w:min(300px,76vw);top:0;margin-top:0}
 .pop{padding:9px 12px;border-radius:16px;font-size:12.5px;gap:8px}.pop b{font-size:13.5px}.pop .big{font-size:18px}.av,.ok{width:28px;height:28px;font-size:13px;line-height:28px}.pop img{width:32px;height:32px}}
-@media(max-width:760px){.show{aspect-ratio:350/480;margin-inline:-10px;width:auto}.show .word{font-size:25vw}.d-ipad{left:1%;top:19%;width:49%}.d-mac{left:2%;top:49%;width:90%}.d-fon{left:64%;top:23%;width:33%}.live .kit h2{font-size:clamp(28px,8vw,33px)}}
+@media(max-width:760px){.show{aspect-ratio:350/480;margin-inline:-10px;width:auto}.show .word{font-size:25vw}.d-ipad{left:52%;top:18%;width:46%}.d-mac{left:-1%;top:41%;width:91%}.d-fon{left:71%;top:58%;width:28%}.live .kit h2{font-size:clamp(28px,8vw,33px)}}
