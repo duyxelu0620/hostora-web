@@ -172,6 +172,61 @@ if (live) {
   document.querySelectorAll('.rise,.kit').forEach(e => io.observe(e))
   root.remeasure = measure
 }
+// Find free rooms: the phone acts out the three steps with the app's own screens, one after another while it is on show.
+{
+  const find = document.getElementById('free'), acts = [...find.querySelectorAll('.acts button')], tip = find.querySelector('.tip')
+  const mo = find.querySelector('.mo'), OUT = 'cubic-bezier(.23,1,.32,1)', MOVE = 'cubic-bezier(.77,0,.175,1)'
+  const LONG = [4600, 4200, 4800]
+  let run = 0, loop = true, anims = [], seen = false
+  const wait = ms => new Promise(r => setTimeout(r, ms))
+  const play = (e, k, o) => { const a = e.animate(k, { fill: 'both', ...o }); anims.push(a); return a }
+  const frame = f => { find.dataset.f = f }
+  // Places on the screen, in % of the picture under the 44px status bar.
+  const at = (x, y) => { const s = tip.parentElement; return `translate(${x * s.offsetWidth / 100}px,${44 + y * (s.offsetHeight - 44) / 100}px)` }
+  const press = (x, y, from) => play(tip, [
+    { transform: at(...(from || [x, y + 9])) + ' scale(1)', opacity: from ? 1 : 0 }, { transform: at(x, y) + ' scale(1)', opacity: 1, offset: .62 },
+    { transform: at(x, y) + ' scale(.72)', opacity: 1, offset: .8 }, { transform: at(x, y) + ' scale(1)', opacity: 1 }], { duration: 800, easing: 'ease-in-out' })
+  const lift = () => play(tip, [{ opacity: 0 }], { duration: 200 })
+  const swipe = () => {
+    const o = { duration: 620, easing: MOVE }, [m1, m2] = mo.children
+    play(tip, [{ transform: at(80, 28), opacity: 0 }, { transform: at(76, 28), opacity: 1, offset: .2 }, { transform: at(22, 28), opacity: 1, offset: .85 }, { transform: at(16, 28), opacity: 0 }], { duration: 900, easing: 'ease-in-out' })
+    return wait(180).then(() => {
+      play(mo, [{ visibility: 'visible', clipPath: 'inset(21% 5% 65% 5%)' }, { visibility: 'visible', clipPath: 'inset(21% 5% 47% 5%)' }], o)
+      play(m1, [{ transform: 'none' }, { transform: 'translateX(-100%)' }], o); play(m2, [{ transform: 'translateX(100%)' }, { transform: 'none' }], o)
+      setTimeout(() => { if (find.dataset.k === '1') frame('c') }, 260)
+      return wait(700)
+    })
+  }
+  const clear = () => { anims.forEach(a => a.cancel()); anims = [] }
+  const step = async k => {
+    const me = ++run, off = () => me !== run
+    clear(); find.dataset.k = k
+    acts.forEach((b, i) => b.setAttribute('aria-pressed', i === k))
+    if (!live) return frame('bcd'[k])
+    play(acts[k].querySelector('i'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: LONG[k] })
+    const end = wait(LONG[k])
+    frame('abc'[k]); await wait(k ? 500 : 700); if (off()) return
+    if (k === 0) {
+      press(75.5, 26.6); await wait(560); if (off()) return; frame('s')
+      await wait(620); if (off()) return; press(61.2, 11.5, [75.5, 26.6]); await wait(560); if (off()) return; frame('b'); await wait(260); if (off()) return; lift()
+    } else if (k === 1) {
+      await swipe(); if (off()) return; anims.filter(a => a.effect.target !== acts[k].querySelector('i')).forEach(a => a.cancel())
+    } else {
+      press(89.5, 80); await wait(560); if (off()) return; frame('d'); await wait(200); if (off()) return; lift()
+    }
+    await end; if (off()) return
+    if (loop && seen) step((k + 1) % 3)
+  }
+  acts.forEach((b, i) => { b.onclick = () => { loop = false; step(i) } })
+  if (live) {
+    // Starts over from the first step when it comes into view, and rests when it leaves.
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting === seen) return
+      seen = e.isIntersecting
+      if (seen) { find.classList.add('seen'); if (loop) step(0) } else if (loop) { run++; clear() }
+    }, { threshold: .25 }).observe(find)
+  }
+}
 document.getElementById('lang').onclick = () => {
   const l = root.dataset.l === 'vi' ? 'en' : 'vi'
   root.dataset.l = root.lang = l
