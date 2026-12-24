@@ -175,7 +175,7 @@ if (live) {
 // Find free rooms: the phone acts out the three steps with the app's own screens, one after another while it is on show.
 {
   const find = document.getElementById('free'), acts = [...find.querySelectorAll('.acts button')], tip = find.querySelector('.tip')
-  const mo = find.querySelector('.mo'), OUT = 'cubic-bezier(.23,1,.32,1)', MOVE = 'cubic-bezier(.77,0,.175,1)'
+  const mo = find.querySelector('.mo'), ls = find.querySelector('.ls'), OUT = 'cubic-bezier(.23,1,.32,1)', MOVE = 'cubic-bezier(.77,0,.175,1)'
   const LONG = [4600, 4200, 4800]
   let run = 0, loop = true, anims = [], seen = false
   const wait = ms => new Promise(r => setTimeout(r, ms))
@@ -191,7 +191,8 @@ if (live) {
     const o = { duration: 620, easing: MOVE }, [m1, m2] = mo.children
     play(tip, [{ transform: at(80, 28), opacity: 0 }, { transform: at(76, 28), opacity: 1, offset: .2 }, { transform: at(22, 28), opacity: 1, offset: .85 }, { transform: at(16, 28), opacity: 0 }], { duration: 900, easing: 'ease-in-out' })
     return wait(180).then(() => {
-      play(mo, [{ visibility: 'visible', clipPath: 'inset(21% 5% 65% 5%)' }, { visibility: 'visible', clipPath: 'inset(21% 5% 47% 5%)' }], o)
+      play(mo, [{ visibility: 'visible', clipPath: 'inset(21% 3.9% 63.1% 3.9% round 0 0 24px 24px)' }, { visibility: 'visible', clipPath: 'inset(21% 3.9% 44.3% 3.9% round 0 0 24px 24px)' }], o)
+      play(ls, [{ visibility: 'visible' }, { visibility: 'visible' }], o); play(ls.firstChild, [{ transform: 'none' }, { transform: 'translateY(18.8%)' }], o)
       play(m1, [{ transform: 'none' }, { transform: 'translateX(-100%)' }], o); play(m2, [{ transform: 'translateX(100%)' }, { transform: 'none' }], o)
       setTimeout(() => { if (find.dataset.k === '1') frame('c') }, 260)
       return wait(700)
