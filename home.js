@@ -168,7 +168,7 @@ if (live) {
   addEventListener('resize', () => { measure(); read() })
   document.fonts.ready.then(measure)
   new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(tick) } }).observe(story)
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { threshold: .2 })
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target) } }), { threshold: .2 })
   document.querySelectorAll('.rise,.kit').forEach(e => io.observe(e))
   root.remeasure = measure
 }
