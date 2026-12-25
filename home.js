@@ -4,6 +4,9 @@ const story = document.getElementById('story'), stage = story.querySelector('.st
 const steps = [...stage.children], N = steps.length - 1
 const txt = steps.map(s => s.querySelector('.txt')), phone = stage.querySelector('.phone'), scr = phone.querySelector('.scr')
 
+const pin = () => root.classList.toggle('moved', scrollY > 8)
+addEventListener('scroll', pin, { passive: true }); pin()
+
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v))
 const ease = v => v * v * (3 - 2 * v)                                  // soft at both ends
 const out = v => 1 - Math.pow(1 - v, 3)
@@ -23,7 +26,7 @@ if (live) {
   const cv = document.createElement('canvas'), cx = cv.getContext('2d', { alpha: false })
   cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Hostora')
   scr.prepend(cv)
-  const NAMES = ['month', 'timeline', 'tasks', 'perm', 'staff', 'chat', 'rep'], pics = {}
+  const NAMES = ['month', 'timeline', 'tasks', 'perm', 'staff', 'chat', 'rep', 'bill', 'log'], pics = {}
   const load = l => pics[l] || (pics[l] = NAMES.map(n => {
     const o = { ok: false, i: new Image() }
     o.i.onload = () => { const done = () => { o.ok = true; shown = '' }; o.i.decode ? o.i.decode().then(done, done) : done() }
@@ -77,8 +80,9 @@ if (live) {
     base = txt.map(t => t.offsetTop + t.offsetHeight + 34)
     for (const o of pops) {
       const [x, y, , mx, my] = o.at
+      const up = !tall || H >= 720 ? 0 : o.i === 5 ? 7 : o.i === 7 && o.n ? 10 : 0   // short phones: keep the note in view
       const near = W < 1000                                            // no room beside the phone
-      o.e.style.left = (near ? mx : x) + '%'; o.e.style.top = (near ? my : y) + '%'
+      o.e.style.left = (near ? mx : x) + '%'; o.e.style.top = (near ? my - up : y) + '%'
       o.dx = pw / 2 - (o.e.offsetLeft + o.e.offsetWidth / 2); o.dy = ph * .4 - (o.e.offsetTop + o.e.offsetHeight / 2)
     }
   }
@@ -90,7 +94,7 @@ if (live) {
     const key = p.toFixed(4)
     if (key === shown) return
     const set = load(root.dataset.l), w = cv.width, h = cv.height, bar = 44 * w / scr.offsetWidth
-    const roll = i => i === 3 ? .34 * ease(span(p, 2.7, 3)) : i === 6 ? .465 * ease(span(p, 5.7, 6)) : i === 5 && tall ? (H < 720 ? .25 : .14) * ease(span(p, 4.7, 5)) : 0
+    const roll = i => i === 3 ? .34 * ease(span(p, 2.7, 3)) : i === 6 ? .465 * ease(span(p, 5.7, 6)) : i === 5 && tall ? (H < 720 ? .31 : .14) * ease(span(p, 4.7, 5)) : 0
     let first = Math.max(0, Math.ceil(p + .34) - 1); while (first && !set[first].ok) first--
     if (!set[first].ok) return
     for (let i = Math.max(0, first - 1); i <= first; i++) {

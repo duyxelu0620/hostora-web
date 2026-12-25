@@ -13,6 +13,9 @@ h1{font-size:clamp(40px,6.4vw,68px)}h2{font-size:clamp(31px,4.2vw,46px)}
 p,li{text-wrap:pretty}p{margin:0 0 16px;max-width:34em}.sm{font-size:14px}
 .top{position:absolute;z-index:3;left:0;right:0;color:#fff;padding-block:14px}.top .in{gap:20px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;margin-right:auto}.logo img{border-radius:9px}
+/* The logo stays while the page moves; once it leaves the top it sits on its own dark pill, so it reads on every ground. */
+.top .in{justify-content:flex-end;min-height:44px}.logo{position:fixed;z-index:1;top:18px;left:max(5vw,20px,calc(50vw - 560px))}
+.logo::before{content:"";position:absolute;z-index:-1;inset:-6px -16px -6px -6px;border-radius:15px;background:var(--deep);box-shadow:0 0 0 1px #ffffff24,0 8px 24px #0a1a1033;opacity:0;transition:opacity 200ms ease}.moved .logo::before{opacity:1}
 nav{display:flex;gap:4px}nav a{padding:10px 12px;text-decoration:none}nav a:hover{text-decoration:underline}
 button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff66;background:none;color:#fff;cursor:pointer;white-space:nowrap}
 :focus-visible{outline:3px solid #7cb518;outline-offset:3px}
@@ -21,6 +24,7 @@ button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:
 .go{background:var(--lime);color:var(--ink)}.go:hover{background:#e6ff6b}.soon{border:1px solid #ffffff66}
 ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
 li{position:relative;padding-left:36px}li::before{content:"";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:12px;background:var(--deep) var(--tick)}
+.since{margin:18px 0 0}.live .txt .since{margin-top:18px}
 .col{display:block}
 .find,.kit,.price{border-radius:clamp(28px,4vw,48px) clamp(28px,4vw,48px) 0 0;margin-top:calc(-1*clamp(28px,4vw,48px))!important;position:relative;z-index:1}
 .price{background:var(--deep);color:#fff}.price h2+p{color:#d5e2d8}
@@ -64,7 +68,7 @@ footer{background:var(--lime);padding-block:32px!important}footer .in{flex-wrap:
 .cover,.pops{display:none}
 u{position:absolute;border:2px solid var(--red);border-radius:9px;left:18.2%;width:32%;height:1.62%;top:53.9%}u.b{width:38%;top:59%}
 /* With motion: one phone in 3D. home.js reads the scroll and moves the camera, the screens and the popups. */
-.live .story{position:relative;height:calc(100lvh + 6*90lvh)}
+.live .story{position:relative;height:calc(100lvh + 8*90lvh)}
 .mark{position:absolute;top:90lvh}
 .live .stage{position:sticky;top:0;height:100lvh;overflow:hidden;overflow:clip;perspective:1500px;perspective-origin:50% 45%;visibility:hidden}
 .live .stage.set{visibility:visible}
@@ -118,7 +122,7 @@ u{position:absolute;border:2px solid var(--red);border-radius:9px;left:18.2%;wid
 .pro{margin-inline:-6px;border-radius:28px}.diff{font-size:16px}.pro .btn{padding:0 8px;font-size:16px;text-align:center}
 .live h2{font-size:clamp(28px,8vw,33px);margin-bottom:10px}.live h1{font-size:clamp(36px,10.6vw,44px);margin-bottom:12px}.live .txt p{margin-bottom:0;line-height:1.5}.live .step h1+p{font-size:17px}
 .live .txt ul{margin-top:12px;gap:6px}.live .txt li{font-size:15px;padding-left:32px}.live .txt li::before{top:0}
-.live .txt{left:20px;right:20px;width:auto;top:44px}.live .step:first-of-type .txt{top:84px}
+.live .txt{left:20px;right:20px;width:auto;top:76px}.live .step:first-of-type .txt{top:84px}.live .txt .since{margin-top:10px}
 .live .phone{--w:min(300px,76vw);top:0;margin-top:0}
 .pop{padding:9px 12px;border-radius:16px;font-size:12.5px;gap:8px}.pop b{font-size:13.5px}.pop .big{font-size:18px}.av,.ok{width:28px;height:28px;font-size:13px;line-height:28px}.pop img{width:32px;height:32px}}
 @media(max-width:760px){.show{aspect-ratio:350/480;margin-inline:-10px;width:auto}.show .word{font-size:25vw}.d-ipad{left:52%;top:18%;width:46%}.d-mac{left:-1%;top:41%;width:91%}.d-fon{left:71%;top:58%;width:28%}.live .kit h2{font-size:clamp(28px,8vw,33px)}}
