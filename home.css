@@ -108,3 +108,7 @@ section{padding-inline:32px}nav{display:flex}h1{font-size:min(5.2vw,62px)}h2{fon
 .logo svg{flex:none}
 @media(max-width:520px){.acts{flex-direction:column}.acts .btn{width:100%}}
 @media(max-width:420px){header{gap:2px}#lang{padding:0 10px;white-space:nowrap}[data-l=en] header .btn{padding-inline:14px}}
+/* Phone: the menu is a second row under the logo, so every item, the guide included, can be reached. */
+@media(min-width:740px){nav{display:flex}}
+@media(max-width:739px){html{scroll-padding-top:124px}header{flex-wrap:wrap;padding-bottom:2px}nav{display:flex;order:1;width:100%;justify-content:space-between;max-width:420px}nav a{padding:0 4px}nav a:first-child{padding-left:0}}
+@media(max-width:380px){[data-l=en] .logo{font-size:18px;gap:7px}[data-l=en] #lang{padding:0 4px;font-size:15px}[data-l=en] header .btn{padding-inline:12px;font-size:15px}}
