@@ -150,4 +150,6 @@ document.getElementById('lang').addEventListener('click',()=>{
   const l=lang()=='vi'?'en':'vi';root.dataset.l=root.lang=l;try{localStorage.hl=l}catch{}
   scenes.forEach(s=>{if(!s.lay)return;const on=s.on;s.ready=null;s.build();if(on)s.play()})
 });
+/* The discount stamp lands when the plans come into view. */
+if(live){const see=new IntersectionObserver(l=>{for(const e of l)if(e.isIntersecting){e.target.classList.add('on');see.unobserve(e.target)}},{threshold:.6});for(const e of $$('.year'))see.observe(e)}
 }
