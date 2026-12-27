@@ -101,3 +101,12 @@ section{padding-inline:32px}h1{font-size:min(5.2vw,62px)}h2{font-size:min(4vw,50
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(max-width:360px){.chans{gap:5px}.chan{padding:8px 10px;gap:6px;font-size:14px}}
 @media(max-width:520px){.acts{flex-direction:column}.acts .btn{width:100%}}
+/* Contact: the house speaks, and its bubble is the number to tap. */
+.talk{background:#e4f6d6}.talk .note{margin-top:18px}.say{display:grid;justify-items:center;gap:22px}
+.say a{position:relative;display:block;padding:20px 30px 24px;border-radius:30px;background:#0068ff;color:#fff;text-align:center;text-decoration:none;transition:transform .2s var(--out)}
+.say a::after{content:"";position:absolute;left:50%;bottom:-13px;width:30px;height:30px;margin-left:-15px;border-radius:0 0 7px 0;background:inherit;rotate:45deg;z-index:-1}
+.say a{isolation:isolate}.say span{display:block;font-size:17px;line-height:1.4}.say b{display:block;font-size:clamp(29px,8.4vw,46px);line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
+.say a:active{transform:scale(.98)}.say svg{width:clamp(130px,16vw,190px);overflow:visible}
+@media(hover:hover){.say a:hover{transform:translateY(-4px)}}
+/* Room for the Zalo bubble under the last line. */
+footer{padding-bottom:96px}

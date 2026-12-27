@@ -1,0 +1,9 @@
+/* The chat bubble in the corner of every page. It opens Zalo. */
+.zalo{position:fixed;z-index:15;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:grid;place-items:center;width:60px;height:60px;border-radius:50% 50% 8px 50%;background:#0068ff;color:#fff;font:700 17px/1 BVP,system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;box-shadow:0 10px 24px -8px #0a2a6680;view-transition-name:zalo;transition:transform .2s cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent}
+.zalo::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#0068ff;opacity:0}
+.zalo:active{transform:scale(.93)}.zalo:focus-visible{outline:3px solid #14261c;outline-offset:3px}
+@media(hover:hover){.zalo:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:no-preference){.zalo::before{animation:ring 1.8s 2s 3 ease-out}@keyframes ring{from{opacity:.45;transform:none}to{opacity:0;transform:scale(1.6)}}}
+@media(prefers-reduced-motion:reduce){.zalo{transition:none}}
+@media(min-width:900px){.zalo{right:28px;bottom:28px;width:64px;height:64px}}
+@media print{.zalo{display:none}}

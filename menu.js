@@ -1,7 +1,7 @@
 // The bar at the top: slides the green mark to the part being read, and folds the logo row on phones.
 {
 const bar=document.querySelector('.bar'),nav=bar.querySelector('.menu'),mk=nav.querySelector('.mk'),links=[...nav.querySelectorAll('a')];
-const phone=matchMedia('(max-width:739px)');
+const phone=matchMedia('(max-width:780px)');
 const page=links.find(a=>a.getAttribute('aria-current')==='page');
 const parts=page?[]:links.filter(a=>a.getAttribute('href')[0]==='#').map(a=>[a,document.querySelector(a.hash)]);
 let now=null,jumping=false,timer=0,at=0,still=0,turn=scrollY,last=scrollY;
