@@ -21,7 +21,7 @@ html{scroll-padding-top:56px}
 .menu{order:1;width:100%;max-width:480px;justify-content:space-between}
 .menu a{padding:0 clamp(4px,1.7vw,14px);font-size:clamp(13px,3.85vw,16px)}
 }
-@media(max-width:420px){.bar{column-gap:2px}#lang{padding:0 10px}[data-l=en] .bar .logo{font-size:18px;gap:7px}[data-l=en] #lang{padding:0 4px;font-size:15px}[data-l=en] .bar .btn{padding-inline:12px;font-size:15px}}
+@media(max-width:420px){.bar{column-gap:2px}#lang{padding:0 10px}[data-l=en] .bar .logo{font-size:18px;gap:7px}[data-l=en] #lang{padding:0 4px;font-size:15px}[data-l=en] .bar .back{padding:0 6px}[data-l=en] .bar .store{padding-inline:12px}[data-l=en] .bar .btn{padding-inline:12px;font-size:15px}}
 @media(max-width:350px){.bar{padding-inline:14px;column-gap:0}.bar .logo{font-size:17px;gap:6px}.logo svg{width:28px;height:28px}.bar .back,.bar #lang{padding:0 6px;font-size:15px}.bar .btn,.bar .store{padding-inline:12px;font-size:15px}[data-l=en] .bar .logo{font-size:16px;gap:4px}[data-l=en] .bar .btn{padding-inline:10px;font-size:14px}[data-l=en] #lang{padding:0 2px;font-size:14px}}
 
 /* From one page to the other the bar stays and the rest fades. */

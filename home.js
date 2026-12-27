@@ -146,8 +146,10 @@ if(live){
   const trio=document.querySelector('.trio');
   new IntersectionObserver(([e])=>e.isIntersecting&&$$('.house',trio).forEach((h,i)=>setTimeout(hop,i*170,h)),{threshold:.5}).observe(trio)
 }
+/* The guide is one page per language. */
+const guides=$$('a[href="huong-dan"]'),toGuide=()=>guides.forEach(a=>a.setAttribute('href',lang()=='en'?'guide':'huong-dan'));toGuide();
 document.getElementById('lang').addEventListener('click',()=>{
-  const l=lang()=='vi'?'en':'vi';root.dataset.l=root.lang=l;try{localStorage.hl=l}catch{}
+  const l=lang()=='vi'?'en':'vi';root.dataset.l=root.lang=l;try{localStorage.hl=l}catch{}toGuide();
   scenes.forEach(s=>{if(!s.lay)return;const on=s.on;s.ready=null;s.build();if(on)s.play()})
 });
 /* The discount stamp lands when the plans come into view. */

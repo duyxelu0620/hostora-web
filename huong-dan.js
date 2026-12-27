@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const arts=all('main article'),links=all('#menu a'),find=$('#tim'),phone=matchMedia('(max-width:780px)');
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
-let menuTop=0,now='';
+let menuTop=0,now='';const title=document.title;
 function show(first){
   const id=location.hash.slice(1),on=arts.find(a=>a.id===id)||arts[0],home=on===arts[0];
   if(on.id===now)return;
@@ -12,7 +12,7 @@ function show(first){
   for(const a of arts)a.classList.toggle('on',a===on);
   document.body.classList.toggle('topic',!home);
   for(const l of links)l.hash===('#'+on.id)?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current');
-  document.title=home?'Hướng dẫn dùng Hostora':on.dataset.t+' | Hostora';
+  document.title=home?title:on.dataset.t+' | Hostora';
   if(first)return;
   $('main').classList.add('go');
   scrollTo({top:home&&phone.matches?menuTop:0,behavior:'instant'});
@@ -32,4 +32,8 @@ find.addEventListener('input',()=>{
 });
 find.addEventListener('keydown',e=>{if(e.key==='Enter'){const open=links.filter(l=>!l.parentElement.hidden),q=plain(find.value.trim()),l=open.find(l=>plain(l.textContent).includes(q))||open[0];if(l&&q){find.blur();location.hash=l.hash}}});
 show(true);
+// The other language opens the same topic, and the intro page follows the language read here.
+try{localStorage.hl=document.documentElement.lang}catch(e){}
+const other=$('#lang'),base=other.getAttribute('href');
+other.addEventListener('click',()=>{other.setAttribute('href',base+(now===arts[0].id?'':'#'+now))});
 }

@@ -47,6 +47,9 @@ main{padding:36px 16px 40px 36px}
 .sketch .hit{border-color:var(--ring);outline:2px solid #fff;outline-offset:0;background:#fff}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.cal s{text-decoration:none;text-align:center;padding:5px 0;border-radius:7px;background:#dde2d6;font-size:13px}.cal .on{background:#aab4a4}
 .sketch em{margin:auto -18px 0;padding:8px 18px;background:#aab4a4;font-style:normal;font-size:13px;line-height:1.35}
+main article{scroll-margin-top:200px}
+.next{display:flex;align-items:center;gap:16px;margin-top:36px;padding:18px 22px;border-radius:20px;background:var(--lime);text-decoration:none;transition:transform .16s var(--out)}.next:active{transform:scale(.98)}
+.next span{flex:1;line-height:1.45}.next small{display:block;font-size:15px}.next b{display:block;margin:2px 0 4px;font-size:20px;line-height:1.3}.next svg{flex:none;width:28px;height:28px}.next+.notes{margin-top:16px}
 .notes{margin-top:36px;padding:20px 22px;border-radius:20px;background:var(--white)}.notes h2{font-size:18px}
 .notes ul{margin-top:8px;display:grid;gap:8px;max-width:44em}.notes li{padding-left:18px;position:relative}.notes li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:#12b886}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
@@ -68,7 +71,7 @@ main{display:contents}
 main>*{margin-inline:16px}
 aside{position:static;align-self:stretch;height:auto;order:2;padding:28px 16px 8px}
 article{order:1;padding-top:24px}footer{order:3;margin-block:28px}
-.js .topic aside{display:none}.store{padding-inline:15px}.js .topic .back{display:flex}
+.js .topic aside{display:none}.store{padding-inline:15px}.js .topic .back{display:flex}.js .topic .logo span{display:none}
 .hero{display:none}
 .g ul{background:var(--white);border-radius:20px;overflow:hidden}.g li+li{border-top:1px solid #e6eadf}.g a{min-height:50px;padding:11px 16px;border-radius:0}.g h2{font-size:16px;padding-left:4px;color:var(--ink)}.g{margin-top:26px}
 .steps{grid-template-columns:minmax(0,1fr);gap:32px;max-width:390px}
